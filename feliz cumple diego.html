@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Feliz Cumpleaños Diego Eduardo!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff7e5f, #feb47b, #6a11cb, #2575fc);
+      background-size: 300% 300%;
+      animation: gradientBG 15s ease infinite;
+      font-family: 'Montserrat', sans-serif;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .container {
+      max-width: 600px;
+      width: 100%;
+      padding: 2rem;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 20px;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      margin: 20px 0;
+      position: relative;
+      z-index: 10;
+      transition: all 0.5s ease;
+    }
+    
+    .header {
+      margin-bottom: 1.5rem;
+    }
+    
+    .birthday-icon {
+      font-size: 4rem;
+      color: #ffd700;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3rem;
+      margin-bottom: 0.8rem;
+      color: #ffd700;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+    }
+    
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: #ffffff;
+      line-height: 1.5;
+    }
+    
+    .name-highlight {
+      font-size: 2rem;
+      color: #ffd700;
+      font-weight: bold;
+      margin: 1.5rem 0;
+      padding: 0.5rem 1rem;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      display: inline-block;
+    }
+    
+    .special-message {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 15px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      border-left: 4px solid #ffd700;
+      text-align: left;
+      font-style: italic;
+      line-height: 1.6;
+      color: #e0e0e0;
+      display: none;
+      transform: translateY(20px);
+      opacity: 0;
+      transition: all 0.5s ease;
+    }
+    
+    .special-message.show {
+      display: block;
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
+    .gift-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin: 2rem 0;
+    }
+    
+    .gift-box {
+      width: 120px;
+      height: 100px;
+      background: #ff5252;
+      position: relative;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+    
+    .gift-lid {
+      width: 130px;
+      height: 30px;
+      background: #ff7e5f;
+      position: absolute;
+      top: -20px;
+      left: -5px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .gift-bow {
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      background: #4caf50;
+      top: -30px;
+      left: 52px;
+      border-radius: 50%;
+      z-index: 2;
+    }
+    
+    .gift-bow::before,
+    .gift-bow::after {
+      content: '';
+      position: absolute;
+      width: 60px;
+      height: 15px;
+      background: #4caf50;
+      border-radius: 10px;
+    }
+    
+    .gift-bow::before {
+      top: 5px;
+      left: -57px;
+      transform: rotate(45deg);
+    }
+    
+    .gift-bow::after {
+      top: 5px;
+      left: 22px;
+      transform: rotate(-45deg);
+    }
+    
+    .gift-box::before {
+      content: '';
+      position: absolute;
+      width: 15px;
+      height: 100px;
+      background: rgba(255, 255, 255, 0.3);
+      left: 52px;
+    }
+    
+    .gift-box::after {
+      content: '';
+      position: absolute;
+      width: 120px;
+      height: 15px;
+      background: rgba(255, 255, 255, 0.3);
+      top: 42px;
+    }
+    
+    .smiley-face {
+      width: 100px;
+      height: 100px;
+      background: #ffd700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+      border: 3px solid #ffa500;
+      position: relative;
+    }
+    
+    .face-features {
+      position: relative;
+      width: 80%;
+      height: 80%;
+    }
+    
+    .eyes {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 20px;
+    }
+    
+    .eye {
+      width: 15px;
+      height: 15px;
+      background: #333;
+      border-radius: 50%;
+      position: relative;
+    }
+    
+    .eye::after {
+      content: '';
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #fff;
+      border-radius: 50%;
+      top: 3px;
+      left: 3px;
+    }
+    
+    .mouth {
+      width: 30px;
+      height: 15px;
+      background: #333;
+      border-radius: 0 0 30px 30px;
+      margin: 15px auto 0;
+    }
+    
+    .controls {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+    
+    button {
+      background: linear-gradient(45deg, #ff5252, #ffd700);
+      border: none;
+      padding: 12px 25px;
+      border-radius: 50px;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 10px rgba(255, 82, 82, 0.4);
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(255, 82, 82, 0.6);
+    }
+    
+    .youtube-button {
+      background: linear-gradient(45deg, #ff0000, #cc0000);
+    }
+    
+    .message-button {
+      background: linear-gradient(45deg, #6a11cb, #2575fc);
+    }
+    
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      opacity: 0;
+      animation: fall 5s infinite;
+      z-index: 2;
+    }
+    
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+    
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    
+    .particle {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      animation: float 15s infinite linear;
+    }
+    
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+    }
+    
+    .footer {
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    
+    /* Efecto cuando se muestra el mensaje */
+    .message-mode .container > *:not(.special-message) {
+      opacity: 0.2;
+      filter: blur(2px);
+      transition: all 0.5s ease;
+    }
+    
+    .message-mode .special-message {
+      opacity: 1;
+      transform: scale(1.05);
+      z-index: 20;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        padding: 1.5rem;
+      }
+      
+      h1 {
+        font-size: 2.5rem;
+      }
+      
+      h2 {
+        font-size: 1.2rem;
+      }
+      
+      .name-highlight {
+        font-size: 1.7rem;
+      }
+      
+      .gift-section {
+        gap: 20px;
+      }
+      
+      button {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .container {
+        padding: 1rem;
+      }
+      
+      h1 {
+        font-size: 2rem;
+      }
+      
+      h2 {
+        font-size: 1rem;
+      }
+      
+      .name-highlight {
+        font-size: 1.4rem;
+      }
+      
+      .gift-box {
+        width: 100px;
+        height: 80px;
+      }
+      
+      .gift-lid {
+        width: 110px;
+        height: 25px;
+        top: -15px;
+      }
+      
+      .gift-bow {
+        width: 20px;
+        height: 20px;
+        top: -25px;
+        left: 45px;
+      }
+      
+      .gift-bow::before,
+      .gift-bow::after {
+        width: 50px;
+        height: 12px;
+      }
+      
+      .gift-bow::before {
+        left: -47px;
+      }
+      
+      .gift-bow::after {
+        left: 17px;
+      }
+      
+      .gift-box::before {
+        height: 80px;
+        left: 42px;
+      }
+      
+      .gift-box::after {
+        width: 100px;
+        top: 35px;
+      }
+      
+      .smiley-face {
+        width: 80px;
+        height: 80px;
+      }
+      
+      .controls {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      button {
+        width: 100%;
+        max-width: 250px;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="particles" id="particles"></div>
+  
+  <div class="container">
+    <div class="header">
+      <div class="birthday-icon">
+        <i class="fas fa-birthday-cake"></i>
+      </div>
+      <h1>¡Feliz Cumpleaños!</h1>
+      <h2>Que tu día esté lleno de alegría, risas y momentos inolvidables</h2>
+    </div>
+    
+    <div class="name-highlight">Diego Eduardo Uribe Montes de Oca 🎉</div>
+    
+    <div class="special-message">
+      <p>"La vida es un viaje de descubrimiento. Cada día es una oportunidad para crecer, 
+      aprender y abrir el corazón a lo nuevo. Que siempre recuerdes que la alegría 
+      y la gratitud son las llaves para un camino lleno de luz."</p>
+    </div>
+    
+    <div class="gift-section">
+      <div class="gift-box">
+        <div class="gift-lid"></div>
+        <div class="gift-bow"></div>
+      </div>
+      <div class="smiley-face">
+        <div class="face-features">
+          <div class="eyes">
+            <div class="eye"></div>
+            <div class="eye"></div>
+          </div>
+          <div class="mouth"></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="controls">
+      <button id="confettiBtn">
+        <i class="fas fa-plus"></i> Más Confeti
+      </button>
+      <button id="messageBtn" class="message-button">
+        <i class="fas fa-quote-left"></i> Mensaje Especial
+      </button>
+      <button id="youtubeBtn" class="youtube-button">
+        <i class="fab fa-youtube"></i> Ver Las Mañanitas
+      </button>
+    </div>
+    
+    <div class="footer">
+      <p>¡Que cumplas muchos más!</p>
+    </div>
+  </div>
+
+  <script>
+    // Crear partículas de fondo
+    function createParticles() {
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 30; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        const size = Math.random() * 4 + 2;
+        const posX = Math.random() * 100;
+        const delay = Math.random() * 15;
+        const duration = Math.random() * 10 + 15;
+        
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${posX}%`;
+        particle.style.animationDelay = `${delay}s`;
+        particle.style.animationDuration = `${duration}s`;
+        
+        container.appendChild(particle);
+      }
+    }
+    
+    // Crear confeti
+    function createConfetti() {
+      const confetti = document.createElement('div');
+      confetti.classList.add('confetti');
+      
+      const colors = ['#ff5252', '#ffd700', '#4caf50', '#2196f3', '#9c27b0', '#ff7e5f', '#6a11cb'];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      
+      confetti.style.left = Math.random() * window.innerWidth + 'px';
+      confetti.style.background = color;
+      confetti.style.animationDuration = (3 + Math.random() * 3) + 's';
+      confetti.style.animationDelay = Math.random() * 2 + 's';
+      
+      // Formas de confeti
+      const shapes = ['circle', 'square', 'triangle'];
+      const shape = shapes[Math.floor(Math.random() * shapes.length)];
+      
+      if (shape === 'circle') {
+        confetti.style.borderRadius = '50%';
+      } else if (shape === 'triangle') {
+        confetti.style.width = '0';
+        confetti.style.height = '0';
+        confetti.style.background = 'transparent';
+        confetti.style.borderLeft = '5px solid transparent';
+        confetti.style.borderRight = '5px solid transparent';
+        confetti.style.borderBottom = `10px solid ${color}`;
+      }
+      
+      document.body.appendChild(confetti);
+      
+      setTimeout(() => {
+        confetti.remove();
+      }, 5000);
+    }
+    
+    // Mostrar/ocultar mensaje especial
+    function toggleMessage() {
+      const message = document.querySelector('.special-message');
+      const body = document.body;
+      
+      if (message.classList.contains('show')) {
+        message.classList.remove('show');
+        body.classList.remove('message-mode');
+      } else {
+        message.classList.add('show');
+        body.classList.add('message-mode');
+      }
+    }
+    
+    // Inicializar
+    document.addEventListener('DOMContentLoaded', function() {
+      createParticles();
+      
+      // Crear confeti cada 100ms durante 5 segundos al inicio
+      const initialConfetti = setInterval(createConfetti, 100);
+      setTimeout(() => {
+        clearInterval(initialConfetti);
+      }, 5000);
+      
+      // Controles
+      const confettiBtn = document.getElementById('confettiBtn');
+      confettiBtn.addEventListener('click', function() {
+        // Crear ráfaga de confeti
+        for (let i = 0; i < 25; i++) {
+          setTimeout(() => createConfetti(), i * 50);
+        }
+      });
+      
+      const messageBtn = document.getElementById('messageBtn');
+      messageBtn.addEventListener('click', toggleMessage);
+      
+      const youtubeBtn = document.getElementById('youtubeBtn');
+      youtubeBtn.addEventListener('click', function() {
+        window.open('https://www.youtube.com/watch?v=b0AAt7TDygc', '_blank');
+      });
+    });
+  </script>
+</body>
+</html>
